@@ -5,308 +5,313 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maintenance & Repair Log</title>
 <style>
-  :root {
-    --bg: #0f1115;
-    --card: #171a21;
-    --card-hover: #1e222b;
-    --border: #2a2f3a;
-    --text: #e8eaed;
-    --text-dim: #9aa3b2;
-    --accent: #4f8cff;
-    --accent-dim: #2c4a7c;
-    --success: #2e7d5b;
-    --success-bg: #163a2c;
-    --danger: #d15353;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 24px 16px 80px;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 2px; }
-  .subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 16px; }
-  .banner {
-    background: var(--success-bg);
-    color: #8fe0bb;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-  .banner.live { background: #1c2e4a; color: #9cc2ff; }
-  input[type="text"], textarea, select {
-    width: 100%;
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 15px;
-    font-family: inherit;
-  }
-  input[type="text"]:focus, textarea:focus, select:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .search-box { margin-bottom: 16px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .card:hover { background: var(--card-hover); }
-  .card-title { font-weight: 600; font-size: 16px; }
-  .card-sub { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 14px;
-    cursor: pointer;
-  }
-  .info-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
-  }
-  .info-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
-  .info-row:last-child { border-bottom: none; }
-  .info-label { color: var(--text-dim); }
-  .info-value { text-align: right; max-width: 60%; }
-  .section-title { font-size: 15px; font-weight: 600; margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: center; }
-  .log-entry {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-  }
-  .log-date { font-size: 12px; color: var(--accent); font-weight: 600; }
-  .log-type { font-size: 12px; color: var(--text-dim); float: right; }
-  .log-desc { margin: 6px 0; font-size: 14px; line-height: 1.5; }
-  .log-meta { font-size: 12px; color: var(--text-dim); }
-  .empty { color: var(--text-dim); text-align: center; padding: 30px 0; font-size: 14px; }
-  .btn {
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    width: 100%;
-  }
-  .btn:active { background: var(--accent-dim); }
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .modal-overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 100;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0;
-    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-    width: 100%;
-    max-width: 640px;
-    max-height: 88vh;
-    overflow-y: auto;
-  }
-  .modal h2 { margin: 0 0 14px; font-size: 18px; }
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 5px; }
-  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
-  .modal-actions .btn { flex: 1; }
-  .loading { text-align: center; color: var(--text-dim); padding: 40px 0; font-size: 14px; }
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--success-bg); color: #8fe0bb;
-    padding: 12px 20px; border-radius: 10px; font-size: 14px;
-    z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-  }
-  .toast.error { background: #3a1c1c; color: #ff9d9d; }
-  .fab {
-    position: sticky; bottom: 12px; margin-top: 10px;
-  }
-  .part-row {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-  }
-  .part-row-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .part-name { font-weight: 600; font-size: 14px; }
-  .part-status {
-    font-size: 11px;
-    padding: 2px 9px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-  .status-good { background: #163a2c; color: #8fe0bb; }
-  .status-warn { background: #4a3a16; color: #f0c674; }
-  .status-overdue { background: #3a1c1c; color: #ff9d9d; }
-  .status-unknown { background: #2a2f3a; color: #9aa3b2; }
-  .status-pending { background: #1c2e4a; color: #9cc2ff; }
-  .pending-row {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .pending-row .part-name { font-size: 14px; }
-  .pending-row .btn {
-    width: auto;
-    padding: 8px 12px;
-    font-size: 13px;
-    flex-shrink: 0;
-  }
-  .ps-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-  }
-  .ps-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .ps-detail {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-    font-size: 12px;
-    color: var(--text-dim);
-  }
-  .ps-detail b { color: var(--text); font-weight: 500; }
-  .part-row select, .part-row input {
-    margin-top: 6px;
-    font-size: 13px;
-    padding: 8px 10px;
-  }
-  .part-badge {
-    display: inline-block;
-    background: var(--danger);
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    border-radius: 10px;
-    padding: 1px 6px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .filter-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .chip {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 13px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .chip.active {
-    background: var(--accent-dim);
-    border-color: var(--accent);
-    color: var(--text);
-  }
-  .machine-status-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 4px 0 14px;
-  }
-  .machine-status-row .since { font-size: 12px; color: var(--text-dim); }
-  .machine-status-row .btn {
-    width: auto;
-    padding: 6px 12px;
-    font-size: 13px;
-    margin-left: auto;
-  }
+/* style.css — หน้าตาหลักของแอป (สี, การ์ด, ปุ่ม, ฟอร์ม, ป้ายสถานะ)
+   แก้สีทั้งหมดได้ที่ตัวแปร :root ด้านบน */
 
-  /* ===== Plant mimic view ===== */
-  .plant-top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 12px; }
-  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--text-dim); margin:4px 0 14px; }
-  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
-  .area { background:#0b0d12; border:1px solid var(--border); border-radius:12px; padding:0 0 12px; margin-bottom:6px; overflow:hidden; }
-  .area-title { background:#2b2f38; color:#e8eaed; font-weight:700; font-size:13px; letter-spacing:.04em; text-align:center; padding:7px 10px; border-bottom:1px solid var(--border); }
-  .area-title small { display:block; font-weight:400; color:var(--text-dim); font-size:11px; letter-spacing:0; }
-  .tiles { display:flex; flex-wrap:wrap; gap:8px; padding:12px 12px 0; justify-content:flex-start; }
-  .tile { width:84px; text-align:center; cursor:pointer; border-radius:10px; padding:6px 2px 5px; border:1px solid transparent; position:relative; }
-  .tile:hover { background:var(--card-hover); border-color:var(--border); }
-  .tile svg { width:40px; height:40px; display:block; margin:0 auto 2px; }
-  .tile .tl { font-size:11px; font-weight:600; line-height:1.15; word-break:break-word; }
-  .tile .dot { position:absolute; top:5px; right:12px; width:9px; height:9px; border-radius:50%; border:1.5px solid #0b0d12; }
-  .tile.s-repair .dot { animation: pulse 1.2s infinite; }
-  @keyframes pulse { 50% { opacity:.25; } }
-  .flow-arrow { text-align:center; color:#e5c93b; font-size:18px; line-height:1; margin:2px 0; }
-  .s-running { color:#2ecc71; } .s-standby { color:#f0b429; } .s-repair { color:#ff5a5a; } .s-none { color:#6b7280; }
-  .tile.s-none .tl { color:var(--text-dim); }
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --card-hover: #1e222b;
+  --border: #2a2f3a;
+  --text: #e8eaed;
+  --text-dim: #9aa3b2;
+  --accent: #4f8cff;
+  --accent-dim: #2c4a7c;
+  --success: #2e7d5b;
+  --success-bg: #163a2c;
+  --danger: #d15353;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px 16px 80px;
+}
+.wrap { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+.subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 16px; }
+.banner {
+  background: var(--success-bg);
+  color: #8fe0bb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.banner.live { background: #1c2e4a; color: #9cc2ff; }
+input[type="text"], textarea, select {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.search-box { margin-bottom: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.card:hover { background: var(--card-hover); }
+.card-title { font-weight: 600; font-size: 16px; }
+.card-sub { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.info-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text-dim); }
+.info-value { text-align: right; max-width: 60%; }
+.section-title { font-size: 15px; font-weight: 600; margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+.log-entry {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.log-date { font-size: 12px; color: var(--accent); font-weight: 600; }
+.log-type { font-size: 12px; color: var(--text-dim); float: right; }
+.log-desc { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+.log-meta { font-size: 12px; color: var(--text-dim); }
+.empty { color: var(--text-dim); text-align: center; padding: 30px 0; font-size: 14px; }
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+.btn:active { background: var(--accent-dim); }
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.modal h2 { margin: 0 0 14px; font-size: 18px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 5px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+.modal-actions .btn { flex: 1; }
+.loading { text-align: center; color: var(--text-dim); padding: 40px 0; font-size: 14px; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--success-bg); color: #8fe0bb;
+  padding: 12px 20px; border-radius: 10px; font-size: 14px;
+  z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.toast.error { background: #3a1c1c; color: #ff9d9d; }
+.fab {
+  position: sticky; bottom: 12px; margin-top: 10px;
+}
+.part-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.part-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.part-name { font-weight: 600; font-size: 14px; }
+.part-status {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.status-good { background: #163a2c; color: #8fe0bb; }
+.status-warn { background: #4a3a16; color: #f0c674; }
+.status-overdue { background: #3a1c1c; color: #ff9d9d; }
+.status-unknown { background: #2a2f3a; color: #9aa3b2; }
+.status-pending { background: #1c2e4a; color: #9cc2ff; }
+.pending-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pending-row .part-name { font-size: 14px; }
+.pending-row .btn {
+  width: auto;
+  padding: 8px 12px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.ps-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.ps-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-detail {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.ps-detail b { color: var(--text); font-weight: 500; }
+.part-row select, .part-row input {
+  margin-top: 6px;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.part-badge {
+  display: inline-block;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.machine-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 4px 0 14px;
+}
+.machine-status-row .since { font-size: 12px; color: var(--text-dim); }
+.machine-status-row .btn {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-left: auto;
+}
 
-  .scada-wrap { background:#05070a; border:1px solid var(--border); border-radius:12px; padding:6px; overflow-x:auto; }
-  .scada-wrap svg.scada { width:100%; min-width:760px; height:auto; display:block; }
-  .scada .node { cursor:pointer; }
-  .scada .node:hover .nbg { fill:#171a21; }
-  .scada .node.ghost { cursor:default; opacity:.45; }
-  .scada text { font-family: -apple-system,"Noto Sans Thai",Roboto,sans-serif; }
-  .scada .nlabel { font-size:13px; font-weight:700; fill:currentColor; text-anchor:middle; }
-  .scada .zlabel { font-size:12px; font-weight:600; fill:#c9d1de; }
-  .scada .pipe { fill:none; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; }
-  .scada .node.s-repair .nbg { animation: pulse 1.2s infinite; }
+/* plant.css — สไตล์ผังโรงงาน/SCADA (ใช้คู่กับ js/plant.js เปิดจากปุ่ม "ผังโรงงาน" ในหน้ารายชื่อ) */
+
+/* ===== Plant mimic view ===== */
+.plant-top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 12px; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--text-dim); margin:4px 0 14px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.area { background:#0b0d12; border:1px solid var(--border); border-radius:12px; padding:0 0 12px; margin-bottom:6px; overflow:hidden; }
+.area-title { background:#2b2f38; color:#e8eaed; font-weight:700; font-size:13px; letter-spacing:.04em; text-align:center; padding:7px 10px; border-bottom:1px solid var(--border); }
+.area-title small { display:block; font-weight:400; color:var(--text-dim); font-size:11px; letter-spacing:0; }
+.tiles { display:flex; flex-wrap:wrap; gap:8px; padding:12px 12px 0; justify-content:flex-start; }
+.tile { width:84px; text-align:center; cursor:pointer; border-radius:10px; padding:6px 2px 5px; border:1px solid transparent; position:relative; }
+.tile:hover { background:var(--card-hover); border-color:var(--border); }
+.tile svg { width:40px; height:40px; display:block; margin:0 auto 2px; }
+.tile .tl { font-size:11px; font-weight:600; line-height:1.15; word-break:break-word; }
+.tile .dot { position:absolute; top:5px; right:12px; width:9px; height:9px; border-radius:50%; border:1.5px solid #0b0d12; }
+.tile.s-repair .dot { animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity:.25; } }
+.flow-arrow { text-align:center; color:#e5c93b; font-size:18px; line-height:1; margin:2px 0; }
+.s-running { color:#2ecc71; } .s-standby { color:#f0b429; } .s-repair { color:#ff5a5a; } .s-none { color:#6b7280; }
+.tile.s-none .tl { color:var(--text-dim); }
+
+.scada-wrap { background:#05070a; border:1px solid var(--border); border-radius:12px; padding:6px; overflow-x:auto; }
+.scada-wrap svg.scada { width:100%; min-width:760px; height:auto; display:block; }
+.scada .node { cursor:pointer; }
+.scada .node:hover .nbg { fill:#171a21; }
+.scada .node.ghost { cursor:default; opacity:.45; }
+.scada text { font-family: -apple-system,"Noto Sans Thai",Roboto,sans-serif; }
+.scada .nlabel { font-size:13px; font-weight:700; fill:currentColor; text-anchor:middle; }
+.scada .zlabel { font-size:12px; font-weight:600; fill:#c9d1de; }
+.scada .pipe { fill:none; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; }
+.scada .node.s-repair .nbg { animation: pulse 1.2s infinite; }
 </style>
 </head>
 <body>
@@ -453,16 +458,27 @@
   </div>
 </div>
 
+<!-- ลำดับสำคัญ: ไฟล์ด้านล่างโหลดตามลำดับนี้ (แต่ละไฟล์ใช้ฟังก์ชัน/ตัวแปรจากไฟล์ก่อนหน้า) -->
 <script>
+// ============================================================
+// config.js — ค่าตั้งต้น: Sheet ID, ลิงก์ Apps Script, URL อ่านข้อมูล
+// ถ้าย้ายชีทหรือ deploy Apps Script ใหม่ แก้ที่ไฟล์นี้ที่เดียว
+// ============================================================
+
 const SHEET_ID = '1ZISQ2C3IenpK7nQ8JJ7f6Jott5cTXA4pDcPmVINt73U';
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybNruqSLPqkIhIONnsaI6TfivRogBNN5a6w5UpI_mf4TJbopm8-_uQrePTo_ya78PH/exec';
 
-const MACHINES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Machines&range=A5:F212`;
+const MACHINES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Machines&range=A5:F1000`;
 const LOGS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=All_Data&range=A2:M2000`;
 const BOM_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('BOM')}&range=A3:E2000`;
 const PART_STATUS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Part Status')}&range=A3:E2000`;
 
 const MACHINE_STATUS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Machine Status')}&range=A3:D2000`;
+</script>
+<script>
+// ============================================================
+// state.js — ตัวแปรกลางของแอป (ข้อมูลที่โหลดมา + ตัวกรองที่เลือกอยู่)
+// ============================================================
 
 let MACHINES = [];
 let LOGS = [];
@@ -472,6 +488,11 @@ let MACHINE_STATUS = {}; // key: machineName -> {status, since, note}
 let statusFilter = 'all';
 let lineFilter = 'all'; // 'all' | 'L350' | 'L800' | 'other'
 let currentMachineId = null;
+</script>
+<script>
+// ============================================================
+// status.js — สถานะเครื่องจักร (Running / Standby / Under Repair)
+// ============================================================
 
 // Machine statuses are stored in the sheet as 'Running' | 'Standby' | 'Under Repair'.
 // Thai spellings typed by hand into the sheet are accepted too.
@@ -500,6 +521,12 @@ function statusBadgeHtml(statusKey) {
   if (!info) return '';
   return `<span class="part-status ${info.cls}">${info.label}</span>`;
 }
+</script>
+<script>
+// ============================================================
+// utils.js — ฟังก์ชันช่วยทั่วไป (ไม่ขึ้นกับข้อมูลของแอป)
+// slugify, parseCSV, fetchCSV, escapeHtml, parseDate, showToast
+// ============================================================
 
 function slugify(name) {
   if (!name) return '';
@@ -541,6 +568,30 @@ async function fetchCSV(url) {
   if (!res.ok) throw new Error('fetch failed: ' + res.status);
   return parseCSV(await res.text());
 }
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function parseDate(s) {
+  if (!s) return 0;
+  const m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return 0;
+  return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
+}
+
+function showToast(msg, isError) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+</script>
+<script>
+// ============================================================
+// data.js — โหลดข้อมูลจาก Google Sheet และคำนวณสถานะอะไหล่
+// ============================================================
 
 async function loadData() {
   const [machineRows, logRows, bomRows, statusRows, machineStatusRows] = await Promise.all([
@@ -659,6 +710,11 @@ function computePartStatus(partId, machineName, intervalDays) {
   if (ratio >= 0.8) return Object.assign(base, { label: `ใกล้ครบรอบ (${daysSince}/${intervalDays} วัน)`, cls: 'status-warn', overdue: false, pending: false });
   return Object.assign(base, { label: `ปกติ (${daysSince}/${intervalDays} วัน)`, cls: 'status-good', overdue: false, pending: false });
 }
+</script>
+<script>
+// ============================================================
+// router.js — จัดการ URL (?m=<slug>) และการเปลี่ยนหน้า
+// ============================================================
 
 let route = null; // { m, view } — kept in memory so the app still works if the URL can't be changed
 function readRouteFromUrl() {
@@ -681,10 +737,11 @@ function navigate(id) {
 }
 
 window.addEventListener('popstate', () => { route = readRouteFromUrl(); render(); });
-
-function escapeHtml(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+</script>
+<script>
+// ============================================================
+// directory.js — หน้ารายชื่อเครื่องจักร (ค้นหา, ตัวกรองไลน์/สถานะ)
+// ============================================================
 
 function renderDirectory(filterText) {
   const app = document.getElementById('app');
@@ -717,6 +774,7 @@ function renderDirectory(filterText) {
     <h1>Maintenance &amp; Repair Log</h1>
     <div class="subtitle">บันทึกซ่อมบำรุงเครื่องจักร (SD Guthrie)</div>
     <div class="banner live">🔴 ข้อมูลอัปเดตแบบเรียลไทม์</div>
+    <button type="button" class="btn btn-secondary" id="plantBtn" style="margin-bottom:14px">🗺️ ผังโรงงาน (แยกตามไลน์ L350 / L800)</button>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ค้นหาเครื่องจักร / Equipment ID / Location..." value="${escapeHtml(filterText || '')}">
     </div>
@@ -732,6 +790,7 @@ function renderDirectory(filterText) {
     <div id="machineList"></div>
   `;
 
+  document.getElementById('plantBtn').addEventListener('click', openPlantView);
   app.querySelectorAll('.chip[data-line]').forEach(chip => {
     chip.addEventListener('click', () => {
       lineFilter = chip.dataset.line;
@@ -770,6 +829,11 @@ function renderDirectory(filterText) {
     searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
   }
 }
+</script>
+<script>
+// ============================================================
+// machine.js — หน้ารายละเอียดเครื่องจักร (ข้อมูล, อะไหล่, ประวัติ Log)
+// ============================================================
 
 function renderMachine(id) {
   const app = document.getElementById('app');
@@ -868,6 +932,11 @@ function renderMachine(id) {
     });
   });
 }
+</script>
+<script>
+// ============================================================
+// modal-status.js — ฟอร์มเปลี่ยนสถานะเครื่อง (ส่ง setMachineStatus)
+// ============================================================
 
 let msTarget = null; // machine
 
@@ -938,6 +1007,11 @@ document.getElementById('msForm').addEventListener('submit', async (e) => {
     submitBtn.textContent = 'บันทึก';
   }
 });
+</script>
+<script>
+// ============================================================
+// modal-part.js — ฟอร์ม 'นำอะไหล่เข้าใช้งาน' (ส่ง putInService)
+// ============================================================
 
 let pisTarget = null; // { machine, partId, partName }
 
@@ -1001,13 +1075,11 @@ document.getElementById('pisForm').addEventListener('submit', async (e) => {
     submitBtn.textContent = 'บันทึก';
   }
 });
-
-function parseDate(s) {
-  if (!s) return 0;
-  const m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (!m) return 0;
-  return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
-}
+</script>
+<script>
+// ============================================================
+// modal-log.js — ฟอร์มเพิ่ม Log ซ่อมบำรุง (ส่ง log ปกติ + ตัดสต็อก)
+// ============================================================
 
 function openModal(machine) {
   currentMachineId = machine.id;
@@ -1057,13 +1129,6 @@ document.getElementById('modalOverlay').addEventListener('click', (e) => {
   if (e.target.id === 'modalOverlay') closeModal();
 });
 
-function showToast(msg, isError) {
-  const t = document.createElement('div');
-  t.className = 'toast' + (isError ? ' error' : '');
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
-}
 
 document.getElementById('logForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1124,7 +1189,13 @@ document.getElementById('logForm').addEventListener('submit', async (e) => {
     submitBtn.textContent = 'บันทึก';
   }
 });
-
+</script>
+<script>
+// ============================================================
+// plant.js — (เปิดจากปุ่ม "ผังโรงงาน" ในหน้ารายชื่อ) มุมมองผังโรงงาน / SCADA
+// ถ้าไม่ใช้ ลบไฟล์นี้ได้ (ต้องลบ <script> ใน index.html, ปุ่ม plantBtn ใน directory.js
+// และลบ branch 'plant' ใน app.js)
+// ============================================================
 
 // ===== Plant mimic view =====
 let plantFilter = null;
@@ -1343,6 +1414,11 @@ function openPlantView() {
   render();
   window.scrollTo(0, 0);
 }
+</script>
+<script>
+// ============================================================
+// app.js — จุดเริ่มต้นของแอป: render() เลือกหน้า และ init()
+// ============================================================
 
 function render() {
   const id = getParam();
