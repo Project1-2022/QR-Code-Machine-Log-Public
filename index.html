@@ -281,7 +281,7 @@ input[type="text"]:focus, textarea:focus, select:focus {
   margin-left: auto;
 }
 
-/* plant.css — สไตล์ผังโรงงาน/SCADA (ใช้คู่กับ js/plant.js เปิดจากปุ่ม "ผังโรงงาน" ในหน้ารายชื่อ) */
+/* plant.css — สไตล์ผังกระบวนการ Refinery/SCADA (ใช้คู่กับ js/plant.js เปิดจากปุ่ม "ผังกระบวนการ Refinery" ในหน้ารายชื่อ) */
 
 /* ===== Plant mimic view ===== */
 .plant-top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 12px; }
@@ -774,7 +774,7 @@ function renderDirectory(filterText) {
     <h1>Maintenance &amp; Repair Log</h1>
     <div class="subtitle">บันทึกซ่อมบำรุงเครื่องจักร (SD Guthrie)</div>
     <div class="banner live">🔴 ข้อมูลอัปเดตแบบเรียลไทม์</div>
-    <button type="button" class="btn btn-secondary" id="plantBtn" style="margin-bottom:14px">🗺️ ผังโรงงาน (แยกตามไลน์ L350 / L800)</button>
+    <button type="button" class="btn btn-secondary" id="plantBtn" style="margin-bottom:14px">🗺️ ผังกระบวนการ Refinery (แยกตามไลน์ L350 / L800)</button>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ค้นหาเครื่องจักร / Equipment ID / Location..." value="${escapeHtml(filterText || '')}">
     </div>
@@ -1192,7 +1192,7 @@ document.getElementById('logForm').addEventListener('submit', async (e) => {
 </script>
 <script>
 // ============================================================
-// plant.js — (เปิดจากปุ่ม "ผังโรงงาน" ในหน้ารายชื่อ) มุมมองผังโรงงาน / SCADA
+// plant.js — (เปิดจากปุ่ม "ผังกระบวนการ Refinery" ในหน้ารายชื่อ) มุมมองผังกระบวนการ Refinery / SCADA
 // ถ้าไม่ใช้ ลบไฟล์นี้ได้ (ต้องลบ <script> ใน index.html, ปุ่ม plantBtn ใน directory.js
 // และลบ branch 'plant' ใน app.js)
 // ============================================================
@@ -1379,7 +1379,7 @@ function renderPlant() {
 
   app.innerHTML = `
     <a class="back-link" id="backLink">← รายการเครื่องจักร</a>
-    <h1>ผังโรงงาน</h1>
+    <h1>ผังกระบวนการ Refinery</h1>
     <div class="subtitle">แสดงเครื่องจักรทุกตัวตามส่วนของกระบวนการ · กดที่อุปกรณ์เพื่อเปิด Log</div>
     <div class="plant-top">
       ${plants.map(pl => `<button type="button" class="chip${plantFilter === pl ? ' active' : ''}" data-plant="${escapeHtml(pl)}">${escapeHtml(pl)} (${plantCounts[pl]})</button>`).join('')}
