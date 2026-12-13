@@ -333,10 +333,18 @@ input[type="text"]:focus, textarea:focus, select:focus {
           <option>Routine Maintenance</option>
           <option>Repair</option>
           <option>Upgrade/Replacement</option>
-          <option>Inspection</option>
+          <option>Inspect</option>
+          <option>Cleaning</option>
           <option>Finding</option>
           <option>Switching</option>
           <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>สถานะงาน</label>
+        <select id="f_jobStatus">
+          <option value="1">เสร็จสิ้น</option>
+          <option value="0">ค้างดำเนินการ</option>
         </select>
       </div>
       <div class="field">
@@ -386,7 +394,8 @@ input[type="text"]:focus, textarea:focus, select:focus {
           <option>Routine Maintenance</option>
           <option>Repair</option>
           <option>Upgrade/Replacement</option>
-          <option>Inspection</option>
+          <option>Inspect</option>
+          <option>Cleaning</option>
           <option>Finding</option>
           <option>Other</option>
         </select>
@@ -468,12 +477,22 @@ input[type="text"]:focus, textarea:focus, select:focus {
 const SHEET_ID = '1ZISQ2C3IenpK7nQ8JJ7f6Jott5cTXA4pDcPmVINt73U';
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybNruqSLPqkIhIONnsaI6TfivRogBNN5a6w5UpI_mf4TJbopm8-_uQrePTo_ya78PH/exec';
 
-const MACHINES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Machines&range=A5:F1000`;
-const LOGS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=All_Data&range=A2:M2000`;
-const BOM_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('BOM')}&range=A3:E2000`;
-const PART_STATUS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Part Status')}&range=A3:E2000`;
+// อ่านผ่าน CSV export เพราะ gviz จะข้ามแถวที่ถูกซ่อนด้วยตัวกรองในชีท (ประวัติบนเว็บจะหาย)
+// gid = เลขท้าย URL ตอนเปิดแท็บนั้น / fallback = gviz ใช้เมื่อ export โหลดไม่ได้
+function sheetSource(name, gid, range) {
+  const base = `https://docs.google.com/spreadsheets/d/${SHEET_ID}`;
+  return {
+    name,
+    url: `${base}/export?format=csv&gid=${gid}&range=${range}`,
+    fallback: `${base}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&range=${range}`,
+  };
+}
+const MACHINES_URL = sheetSource('Machines', 1396192358, 'A5:F1000');
+const LOGS_URL = sheetSource('All_Data', 1192146988, 'A2:M2000');
+const BOM_URL = sheetSource('BOM', 1559901980, 'A3:E2000');
+const PART_STATUS_URL = sheetSource('Part Status', 2081492564, 'A3:E2000');
 
-const MACHINE_STATUS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Machine Status')}&range=A3:D2000`;
+const MACHINE_STATUS_URL = sheetSource('Machine Status', 1737753692, 'A3:D2000');
 </script>
 <script>
 // ============================================================
@@ -563,10 +582,22 @@ function parseCSV(text) {
   return rows.filter(r => r.some(v => v !== undefined && v !== ''));
 }
 
-async function fetchCSV(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error('fetch failed: ' + res.status);
-  return parseCSV(await res.text());
+async function fetchCSV(src) {
+  const get = async (url) => {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch failed: ' + res.status);
+    // ถ้าชีทไม่ได้เปิดสาธารณะ Google จะตอบเป็นหน้า HTML แทน CSV
+    if (!(res.headers.get('content-type') || '').includes('csv')) throw new Error('not CSV');
+    return parseCSV(await res.text());
+  };
+  try {
+    return await get(src.url);
+  } catch (err) {
+    const rows = await get(src.fallback);
+    console.warn('export failed, using gviz:', src.name, err);
+    showToast(`ข้อมูล ${src.name} อาจแสดงไม่ครบ ลองโหลดหน้าใหม่`, true);
+    return rows;
+  }
 }
 
 function escapeHtml(s) {
@@ -580,12 +611,61 @@ function parseDate(s) {
   return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
 }
 
+// ส่งข้อมูลไป Apps Script แล้วอ่านคำตอบจริง
+// saved = บันทึกครบ | partial = Log ลงแล้วแต่ส่วนอื่นพลาด | failed = ไม่ได้บันทึก | unknown = ไม่รู้ผล (เช่น เน็ตหลุด)
+async function postToScript(payload) {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    });
+    const r = JSON.parse(await res.text());
+    if (r.success === true) return 'saved';
+    console.error('Apps Script error:', r.error);
+    if (r.logSaved === true) return 'partial';
+    if (r.logSaved === false) return 'failed';
+  } catch (err) {
+    console.error('No valid reply from Apps Script:', err);
+  }
+  return 'unknown';
+}
+
+// ใช้ร่วมกันทั้ง 3 ฟอร์ม: ปิดฟอร์มเฉพาะเมื่อ Log ลงชีทแล้ว ไม่งั้นข้อมูลที่พิมพ์ไว้ยังอยู่
+async function saveForm(payload, submitBtn, closeForm, successMsg) {
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'กำลังบันทึก...';
+  try {
+    const result = await postToScript(payload);
+    if (result === 'failed') {
+      showToast('บันทึกไม่สำเร็จ ข้อมูลยังอยู่ในฟอร์ม ลองกดบันทึกอีกครั้ง', true);
+      return;
+    }
+    if (result === 'unknown') {
+      showToast('ไม่ได้รับคำยืนยันการบันทึก เช็กประวัติของเครื่องก่อนกดซ้ำ เพราะข้อมูลอาจลงไปแล้ว', true);
+      return;
+    }
+    closeForm();
+    if (result === 'partial') showToast('บันทึก Log แล้ว แต่ข้อมูลอะไหล่หรือสถานะเครื่องอาจไม่ครบ ไม่ต้องกดซ้ำ ให้แจ้งผู้ดูแลระบบ', true);
+    else showToast(successMsg);
+    try {
+      await loadData();
+      renderMachine(currentMachineId);
+    } catch (err) {
+      showToast('บันทึกแล้ว แต่โหลดข้อมูลล่าสุดไม่ได้ ลองเปิดหน้าใหม่', true);
+    }
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'บันทึก';
+  }
+}
+
 function showToast(msg, isError) {
   const t = document.createElement('div');
   t.className = 'toast' + (isError ? ' error' : '');
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
+  setTimeout(() => t.remove(), isError ? 9000 : 3500);
 }
 </script>
 <script>
@@ -974,6 +1054,7 @@ document.getElementById('msForm').addEventListener('submit', async (e) => {
 
   const payload = {
     requestType: 'setMachineStatus',
+    jobStatus: 1,
     machineName: machine.name,
     status: newKey,
     date: document.getElementById('ms_date').value,
@@ -987,25 +1068,7 @@ document.getElementById('msForm').addEventListener('submit', async (e) => {
   };
 
   const submitBtn = document.getElementById('msSubmitBtn');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'กำลังบันทึก...';
-
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    closeMsModal();
-    showToast(`เปลี่ยนสถานะเป็น "${newLabel}" แล้ว`);
-    await loadData();
-    renderMachine(currentMachineId);
-  } catch (err) {
-    showToast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', true);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'บันทึก';
-  }
+  await saveForm(payload, submitBtn, closeMsModal, `เปลี่ยนสถานะเป็น "${newLabel}" แล้ว`);
 });
 </script>
 <script>
@@ -1042,6 +1105,7 @@ document.getElementById('pisForm').addEventListener('submit', async (e) => {
 
   const payload = {
     requestType: 'putInService',
+    jobStatus: 1,
     machineName: machine.name,
     partId,
     partName,
@@ -1055,25 +1119,7 @@ document.getElementById('pisForm').addEventListener('submit', async (e) => {
   };
 
   const submitBtn = document.getElementById('pisSubmitBtn');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'กำลังบันทึก...';
-
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    closePisModal();
-    showToast(`เริ่มนับอายุการใช้งาน: ${partName}`);
-    await loadData();
-    renderMachine(currentMachineId);
-  } catch (err) {
-    showToast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', true);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'บันทึก';
-  }
+  await saveForm(payload, submitBtn, closePisModal, `เริ่มนับอายุการใช้งาน: ${partName}`);
 });
 </script>
 <script>
@@ -1124,6 +1170,11 @@ function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
 }
 
+// Finding = แจ้งปัญหาที่ยังไม่ได้แก้ ตั้งเป็น "ค้าง" ให้ก่อน ผู้ใช้เปลี่ยนเองได้
+document.getElementById('f_type').addEventListener('change', (e) => {
+  document.getElementById('f_jobStatus').value = e.target.value === 'Finding' ? '0' : '1';
+});
+
 document.getElementById('cancelBtn').addEventListener('click', closeModal);
 document.getElementById('modalOverlay').addEventListener('click', (e) => {
   if (e.target.id === 'modalOverlay') closeModal();
@@ -1156,6 +1207,7 @@ document.getElementById('logForm').addEventListener('submit', async (e) => {
     machineName: machine.name,
     date: document.getElementById('f_date').value,
     typeOfService: document.getElementById('f_type').value,
+    jobStatus: Number(document.getElementById('f_jobStatus').value), // 1 = เสร็จสิ้น, 0 = ค้าง (All_Data คอลัมน์ H)
     description: document.getElementById('f_desc').value,
     serviceProvider: document.getElementById('f_provider').value,
     performedBy: document.getElementById('f_performed').value,
@@ -1166,28 +1218,7 @@ document.getElementById('logForm').addEventListener('submit', async (e) => {
   };
 
   const submitBtn = document.getElementById('submitBtn');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'กำลังบันทึก...';
-
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    // Apps Script's response may be opaque depending on browser/CORS state;
-    // treat a non-throwing fetch as success. Reload everything (logs + part
-    // status) from the sheet so part statuses/stock reflect what was just written.
-    closeModal();
-    showToast('บันทึก Log สำเร็จ');
-    await loadData();
-    renderMachine(currentMachineId);
-  } catch (err) {
-    showToast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง', true);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'บันทึก';
-  }
+  await saveForm(payload, submitBtn, closeModal, 'บันทึก Log สำเร็จ');
 });
 </script>
 <script>
