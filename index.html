@@ -319,6 +319,57 @@ input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:f
 button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
 button:disabled { opacity: .6; }
 
+/* ===== RCA ===== */
+.btn-late { background: #3a1c1c; border-color: #d15353; color: #ffb0b0; }
+.rca-card { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+.rca-card:hover { background: var(--card-hover); }
+.rca-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rca-head b { flex: 1 1 auto; font-size: 15px; font-weight: 600; }
+.rca-machine { display: block; font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+.rca-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.5; margin-top: 6px; }
+.rca-line i { font-style: normal; color: var(--text-dim); margin-right: 8px; }
+.rca-none { color: var(--text-dim); font-size: 14px; margin-bottom: 10px; }
+.rca-near { color: var(--text-dim); font-size: 13px; margin: 14px 0 8px; }
+.rca-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+.rca-f { padding: 8px 0; }
+.rca-f h3 { margin: 0 0 3px; font-size: 13px; font-weight: 400; color: var(--text-dim); }
+.rca-f p { margin: 0 0 4px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.rca-main .rca-f p { font-size: 16px; }
+.rca-f ol { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.7; }
+.rca-deep summary { cursor: pointer; font-size: 15px; font-weight: 600; padding: 4px 0; }
+.rca-block { display: block; margin-top: 2px; }
+.rca-quick { display: flex; gap: 10px; margin-bottom: 20px; }
+.toast { width: max-content; max-width: calc(100vw - 32px); }
+.rca-foot { line-height: 1.7; margin: 18px 0 12px; }
+.rca-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.rca-photos figure { margin: 0; }
+.rca-photos button { display: flex; align-items: center; justify-content: center; width: 100%; height: 150px; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text-dim); font: inherit; font-size: 13px; cursor: pointer; }
+.rca-photos img { width: 100%; height: 100%; object-fit: cover; }
+.rca-photos figcaption { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.photo-view { display: none; position: fixed; inset: 0; z-index: 140; background: #000; align-items: center; justify-content: center; }
+.photo-view.open { display: flex; }
+.photo-view img { max-width: 100%; max-height: 100%; }
+.photo-view button { position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: #17212b; font: inherit; }
+.rf-req { color: #ff9d9d; }
+#rcaForm textarea { field-sizing: content; min-height: 70px; max-height: 320px; line-height: 1.5; }
+.rf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.rf-parts label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-size: 14px; color: var(--text); margin: 0; }
+.rf-parts input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }
+.rf-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rf-photo label { display: flex; align-items: center; justify-content: center; height: 96px; overflow: hidden; text-align: center; padding: 6px; margin: 0; border: 1px dashed #5b6475; border-radius: 10px; font-size: 13px; color: #8ab4ff; cursor: pointer; position: relative; }
+.rf-photo label:focus-within { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+.rf-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.rf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rf-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-dim); min-height: 34px; }
+.rf-cap .link-btn { padding: 6px 0; }
+#rfDeep { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+#rfDeep summary { cursor: pointer; font-size: 15px; padding: 6px 0 12px; }
+#rfWhy input { margin-bottom: 8px; }
+.rf-foot { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom)); background: var(--bg); padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); margin-bottom: -20px; border-top: 1px solid var(--border); }
+.rf-foot .login-err { margin: 0; min-height: 0; font-weight: 400; color: #ff9d9d; }
+.rf-foot .rec-by { margin-top: 4px; }
+.rf-foot .modal-actions { margin-top: 10px; }
+
 /* plant.css — สไตล์ผังกระบวนการ Refinery/SCADA (ใช้คู่กับ js/plant.js เปิดจากปุ่ม "ผังกระบวนการ Refinery" ในหน้ารายชื่อ) */
 
 /* ===== Plant mimic view ===== */
@@ -566,6 +617,44 @@ button:disabled { opacity: .6; }
   </div>
 </div>
 
+<div class="modal-overlay" id="rcaOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rfTitle">
+    <h2 id="rfTitle"></h2>
+    <div class="subtitle" id="rfMachine"></div>
+    <form id="rcaForm" novalidate>
+      <div class="rf-two"><div class="field"><label for="rf_date">วันที่พบ</label><input type="text" id="rf_date" placeholder="22/12/2026"></div>
+        <div class="field"><label for="rf_symptom">อาการ <span class="rf-req">(ต้องกรอก)</span></label><select id="rf_symptom"><option value="">เลือกอาการ</option></select></div></div>
+      <div class="field"><label for="rf_detail">รายละเอียดอาการ</label><textarea id="rf_detail" rows="2" placeholder="เช่น น้ำมันซึมเป็นฝอยที่ Mechanical seal"></textarea></div>
+      <div class="field"><label for="rf_found">สิ่งที่ตรวจพบ</label><textarea id="rf_found" rows="2" placeholder="เช่น ผิว Shaft sleeve ขรุขระ"></textarea></div>
+      <div class="field"><label for="rf_impact">ผลกระทบ</label><textarea id="rf_impact" rows="2" placeholder="เช่น เสียน้ำมัน พื้นลื่น"></textarea></div>
+      <div class="field"><label for="rf_cause">สาเหตุ <span class="rf-req">(ต้องกรอก)</span></label><textarea id="rf_cause" rows="3" placeholder="เช่น Sleeve ไม่เรียบ ซีลจึงแนบไม่สนิท"></textarea></div>
+      <div class="field"><label for="rf_fix">วิธีแก้ <span class="rf-req">(ต้องกรอก)</span></label><textarea id="rf_fix" rows="4" placeholder="เขียนเป็นข้อ ๆ บรรทัดละขั้น"></textarea></div>
+      <div class="field"><label>อะไหล่ที่ใช้</label><div class="rf-parts" id="rfParts"></div>
+        <input type="text" id="rfPartAdd" list="rfPartList" aria-label="เพิ่มอะไหล่อื่นจากคลัง" placeholder="เพิ่มอะไหล่อื่น พิมพ์รหัสหรือชื่อ"><datalist id="rfPartList"></datalist></div>
+      <div class="field"><label>รูป (ไม่บังคับ)</label><div class="rf-photos" id="rfPhotos"></div></div>
+      <div class="field"><label>งานป้องกันไม่ให้เกิดซ้ำ</label><div id="rfActions"></div>
+        <button type="button" class="btn btn-secondary" id="rfAddAction">+ เพิ่มงานป้องกัน</button></div>
+      <div class="rf-two"><div class="field"><label for="rf_recheck">วันตรวจซ้ำหลังซ่อม</label><input type="text" id="rf_recheck" placeholder="22/1/2027"></div>
+        <div class="field" id="rfResultField"><label for="rf_result">ผลตรวจซ้ำ</label><select id="rf_result"><option value="">ยังไม่ตรวจ</option><option>หายขาด</option><option>กลับมาเป็นอีก</option></select></div></div>
+      <details id="rfDeep"><summary>วิเคราะห์ละเอียด (ไม่บังคับ)</summary>
+        <div class="field" id="rfWhy"><label>ถามทำไมต่อไปเรื่อย ๆ จนถึงสาเหตุที่แก้ได้</label>
+          <input type="text" aria-label="ทำไมข้อ 1" placeholder="1. ทำไมถึงเกิดอาการนี้">
+          <input type="text" aria-label="ทำไมข้อ 2" placeholder="2. ทำไมถึงเป็นแบบนั้น">
+          <input type="text" aria-label="ทำไมข้อ 3" placeholder="3. ทำไมถึงเป็นแบบนั้น">
+          <input type="text" aria-label="ทำไมข้อ 4" placeholder="4. ทำไมถึงเป็นแบบนั้น">
+          <input type="text" aria-label="ทำไมข้อ 5" placeholder="5. ทำไมถึงเป็นแบบนั้น"></div>
+        <div class="rf-two"><div class="field"><label for="rf_man">คน</label><input type="text" id="rf_man" placeholder="เช่น ไม่เกี่ยวข้อง"></div><div class="field"><label for="rf_equipment">เครื่อง</label><input type="text" id="rf_equipment" placeholder="เช่น Sleeve สึก"></div></div>
+        <div class="rf-two"><div class="field"><label for="rf_material">วัสดุ</label><input type="text" id="rf_material" placeholder="เช่น ซีลผิดรุ่น"></div><div class="field"><label for="rf_method">วิธีการ</label><input type="text" id="rf_method" placeholder="เช่น ไม่มีจุดตรวจ"></div></div>
+        <div class="rf-two"><div class="field"><label for="rf_severity">ความรุนแรง</label><select id="rf_severity"><option value="">ไม่ระบุ</option><option>ต่ำ</option><option>ปานกลาง</option><option>สูง</option></select></div><div class="field"><label for="rf_downtime">หยุดเครื่องกี่ชั่วโมง</label><input type="text" id="rf_downtime" placeholder="3"></div></div>
+      </details>
+      <div class="rf-foot"><p class="login-err" id="rfErr" role="alert"></p>
+        <div class="rec-by">บันทึกในชื่อ <b class="rec-name"></b></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="rfCancel">ยกเลิก</button><button type="submit" class="btn" id="rfSubmit">บันทึก</button></div></div>
+    </form>
+  </div>
+</div>
+<div class="photo-view" id="photoView"><img alt="รูปขยาย"><button type="button">ปิด</button></div>
+
 <!-- ลำดับสำคัญ: ไฟล์ด้านล่างโหลดตามลำดับนี้ (แต่ละไฟล์ใช้ฟังก์ชัน/ตัวแปรจากไฟล์ก่อนหน้า) -->
 <script>
 // ============================================================
@@ -731,6 +820,7 @@ async function loadData() {
   if (!r.success) throw new Error(apiError(r));
   setUser(r.user);
   const { machines: machineRows, logs: logRows, bom: bomRows, partStatus: statusRows, machineStatus: machineStatusRows } = r.data;
+  setRcaData(r.data.rca, r.data.parts);
 
   const seen = {};
   MACHINES = machineRows
@@ -852,7 +942,7 @@ function computePartStatus(partId, machineName, intervalDays) {
 let route = null; // { m, view } — kept in memory so the app still works if the URL can't be changed
 function readRouteFromUrl() {
   const q = new URLSearchParams(location.search);
-  return { m: q.get('m'), view: q.get('view') };
+  return { m: q.get('m'), view: q.get('view'), rca: q.get('rca') };
 }
 function getParam() {
   if (!route) route = readRouteFromUrl();
@@ -907,7 +997,8 @@ function renderDirectory(filterText) {
     <h1>Maintenance &amp; Repair Log</h1>
     <div class="subtitle">บันทึกซ่อมบำรุงเครื่องจักร (SD Guthrie)</div>
     <div class="banner live">🔴 ข้อมูลล่าสุดตอนเปิดหน้านี้</div>
-    <button type="button" class="btn btn-secondary" id="pendingBtn" style="margin-bottom:10px">📋 งานค้าง (${openJobs().length})</button>
+    <button type="button" class="btn btn-secondary${pendingLabel().late ? " btn-late" : ""}" id="pendingBtn" style="margin-bottom:10px">📋 ${pendingLabel().text}</button>
+    <button type="button" class="btn btn-secondary" id="rcaBtn" style="margin-bottom:10px">🔎 ปัญหาและวิธีแก้ (${RCAS.length})</button>
     <button type="button" class="btn btn-secondary" id="plantBtn" style="margin-bottom:14px">🗺️ ผังกระบวนการ Refinery (แยกตามไลน์ L350 / L800)</button>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ค้นหาเครื่องจักร / Equipment ID / Location..." value="${escapeHtml(filterText || '')}">
@@ -926,6 +1017,7 @@ function renderDirectory(filterText) {
 
   document.getElementById('plantBtn').addEventListener('click', openPlantView);
   document.getElementById('pendingBtn').addEventListener('click', openPendingView);
+  document.getElementById('rcaBtn').addEventListener('click', openRcaList);
   app.querySelectorAll('.chip[data-line]').forEach(chip => {
     chip.addEventListener('click', () => {
       lineFilter = chip.dataset.line;
@@ -1014,6 +1106,7 @@ function renderMachine(id) {
         ⚠️ มี ${overdueParts.length} part ที่เกินกำหนดเปลี่ยนแล้ว: ${overdueParts.map(x => escapeHtml(x.p.partName)).join(', ')}
       </div>
     ` : ''}
+    ${rcaMachineHtml(machine)}
     ${pendingParts.length > 0 ? `
       <div class="section-title">Part ที่เปลี่ยนไว้แล้ว รอเริ่มใช้งาน</div>
       <div id="pendingPartsList">
@@ -1053,12 +1146,14 @@ function renderMachine(id) {
           <div class="log-desc">${escapeHtml(l.description || '-')}</div>
           <div class="log-meta">${escapeHtml(l.serviceProvider || '-')} · ${escapeHtml(l.performedBy || '-')}${l.notes ? ' · ' + escapeHtml(l.notes) : ''}${l.recordedBy ? `<br>บันทึกโดย ${escapeHtml(l.recordedBy)}` : ''}</div>
           ${l.jobStatus === '0' ? jobRowHtml(l) : ''}
+          ${rcaLogHtml(l)}
         </div>
       `).join('')}
     </div>
   `;
 
   document.getElementById('backLink').addEventListener('click', () => navigate(null));
+  bindRcaMachine(app, machine);
   document.getElementById('addLogBtn').addEventListener('click', () => openModal(machine));
   document.getElementById('changeStatusBtn').addEventListener('click', () => openMsModal(machine));
   bindCloseJobButtons(app, logs);
@@ -1572,6 +1667,7 @@ function renderPending() {
       ${[['all','ทุกไลน์'],['L350','L350'],['L800','L800'],['other','อื่นๆ']].map(([k, label]) => `
         <button type="button" class="chip${pendingLine === k ? ' active' : ''}" data-line="${k}">${label} (${counts[k]})</button>`).join('')}
     </div>
+    ${rcaTodoHtml(m => pendingLine === 'all' || lineOf({ machineName: m }) === pendingLine)}
     <div id="pendingList">
       ${jobs.length === 0 ? '<div class="empty">ไม่มีงานค้าง</div>' : jobs.map(l => `
         <div class="log-entry job-open">
@@ -1593,6 +1689,7 @@ function renderPending() {
   }));
   app.querySelectorAll('.job-machine').forEach(el => el.addEventListener('click', () => navigate(el.dataset.id)));
   bindCloseJobButtons(app, jobs);
+  bindRcaCards(app);
 }
 
 function openPendingView() {
@@ -1656,6 +1753,447 @@ document.getElementById('cjForm').addEventListener('submit', async (e) => {
 </script>
 <script>
 // ============================================================
+// rca.js — สาเหตุและวิธีแก้ปัญหา (RCA): รายการ รายละเอียด ฟอร์ม รูป และงานติดตาม
+// ทุกคนที่ล็อกอินดูได้  หัวหน้าและผู้ดูแลบันทึกหรือแก้ได้ (Apps Script ตรวจสิทธิ์ซ้ำ)
+// ============================================================
+
+// ลำดับเดียวกับ RC_COLS ใน Rca.gs
+const RCA_KEYS = ['id', 'machine', 'date', 'symptom', 'detail', 'found', 'impact', 'cause', 'fix', 'parts', 'actions', 'recheck', 'result',
+  'why', 'man', 'equipment', 'material', 'method', 'severity', 'downtime', 'repeats', 'photos', 'by', 'at', 'editedBy', 'editedAt'];
+const RCA_SYMPTOMS = ['รั่ว', 'สั่น', 'เสียงดัง', 'ร้อนผิดปกติ', 'ไม่ทำงาน / หยุดเอง', 'แรงดันหรืออัตราไหลผิดปกติ', 'ระดับผิดปกติ',
+  'อุดตัน', 'วาล์วค้าง', 'ไฟฟ้าหรือเซ็นเซอร์', 'แตกหรือสึกหรอ', 'อื่นๆ'];
+const RCA_PHOTOS = { before: 'ก่อนซ่อม', damage: 'จุดที่เสีย', after: 'หลังซ่อม' };
+let RCAS = [];
+let PARTS = {}; // รหัสอะไหล่ -> { name, stock, unit }
+let PHOTO_CACHE = {};
+let rcaQuery = '', rcaSymptom = '';
+
+function canEditRca() { return !!SESSION && ['หัวหน้า', 'ผู้ดูแล'].includes(SESSION.user.role); }
+function lines(s) { return String(s || '').split('\n').map(x => x.trim()).filter(Boolean); }
+function text(s) { return escapeHtml(s).replace(/\n/g, '<br>'); }
+function setRcaData(rows, partRows) {
+  RCAS = (rows || []).filter(r => r[0] && r[1]).map(r => Object.fromEntries(RCA_KEYS.map((k, i) => [k, String(r[i] || '')])));
+  PARTS = {};
+  (partRows || []).filter(r => r[0] && r[2]).forEach(r => { PARTS[r[0].trim()] = { name: r[2].trim(), stock: String(r[4] || '').trim(), unit: String(r[7] || '').trim() }; });
+}
+
+/* ---------- ข้อมูล ---------- */
+// PU301A / PU301B ของทุกไลน์ถือเป็นเครื่องแบบเดียวกัน
+function machineFamily(name) {
+  const tag = parseMachineName(name).tag.toUpperCase(), m = tag.match(/^([A-Z]+\d+)[A-Z]?$/);
+  return m ? m[1] : tag;
+}
+function rcaCount(r) { return 1 + lines(r.repeats).length; }
+function rcaLatest(r) { return Math.max(...[r.date].concat(lines(r.repeats)).map(parseDate)); }
+function rcaSort(list) { return list.slice().sort((a, b) => rcaLatest(b) - rcaLatest(a)); }
+function startOfToday() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+
+function parseActions(s) {
+  return lines(s).map(l => {
+    const p = l.split('|').map(x => x.trim());
+    return { task: p[0], who: p[1] || '', due: p[2] || '', done: p[3] === 'เสร็จ' };
+  });
+}
+function packActions(list) {
+  const clean = v => String(v || '').replace(/[|\n]/g, ' ').trim();
+  return list.filter(a => clean(a.task)).map(a => [clean(a.task), clean(a.who), clean(a.due), a.done ? 'เสร็จ' : 'ค้าง'].join(' | ')).join('\n');
+}
+function rcaStatus(r) {
+  if (r.result === 'หายขาด') return ['หายขาด', 'status-good'];
+  if (r.result === 'กลับมาเป็นอีก') return ['กลับมาเป็นอีก', 'status-overdue'];
+  if (r.recheck && parseDate(r.recheck) <= startOfToday()) return ['ถึงกำหนดตรวจซ้ำ', 'status-warn'];
+  return r.recheck ? ['ตรวจซ้ำ ' + r.recheck, 'status-pending'] : ['ยังไม่กำหนดตรวจซ้ำ', 'status-unknown'];
+}
+/** งานป้องกันที่ยังไม่เสร็จ และ RCA ที่ถึงวันตรวจซ้ำ เรียงตามกำหนด */
+function rcaTodos() {
+  const out = [];
+  RCAS.forEach(r => {
+    parseActions(r.actions).forEach((a, i) => { if (!a.done) out.push({ r, i, what: a.task, who: a.who, due: a.due }); });
+    if (!r.result && r.recheck && parseDate(r.recheck) <= startOfToday()) out.push({ r, i: -1, what: 'ตรวจซ้ำหลังซ่อม: ' + r.symptom, who: '', due: r.recheck });
+  });
+  return out.sort((a, b) => (parseDate(a.due) || Infinity) - (parseDate(b.due) || Infinity));
+}
+/** ข้อความบนปุ่มงานค้างในหน้าแรก  late = มีงานติดตามเลยกำหนด */
+function pendingLabel() {
+  const list = rcaTodos(), late = list.filter(t => parseDate(t.due) && parseDate(t.due) < startOfToday()).length;
+  return { late, text: `งานค้าง (${openJobs().length})${list.length ? ` · งานติดตาม RCA (${list.length})` : ''}${late ? ` · เลยกำหนด ${late}` : ''}` };
+}
+function dueBadge(due) {
+  const t = parseDate(due);
+  if (!t) return '<span class="part-status status-unknown">ไม่มีกำหนด</span>';
+  const d = Math.round((t - startOfToday()) / 86400000);
+  return d < 0 ? `<span class="part-status status-overdue">เลยกำหนด ${-d} วัน</span>`
+    : `<span class="part-status ${d <= 7 ? 'status-warn' : 'status-pending'}">${d === 0 ? 'ครบกำหนดวันนี้' : 'อีก ' + d + ' วัน'}</span>`;
+}
+
+/* ---------- ส่วนที่แทรกในหน้าอื่น ---------- */
+function rcaCardHtml(r, showMachine) {
+  const [label, cls] = rcaStatus(r), n = rcaCount(r);
+  return `<button type="button" class="rca-card" data-rca="${escapeHtml(r.id)}">
+    <span class="rca-head"><b>${escapeHtml(r.symptom)}</b>${n > 1 ? `<span class="part-status status-warn">เกิด ${n} ครั้ง</span>` : ''}<span class="part-status ${cls}">${escapeHtml(label)}</span></span>
+    ${showMachine ? `<span class="rca-machine">${escapeHtml(r.machine)}</span>` : ''}
+    <span class="rca-line"><i>สาเหตุ</i>${escapeHtml(r.cause)}</span>
+    <span class="rca-line"><i>วิธีแก้</i>${escapeHtml(r.fix)}</span>
+  </button>`;
+}
+function bindRcaCards(root) {
+  root.querySelectorAll('[data-rca]').forEach(b => b.addEventListener('click', () => openRca(b.dataset.rca)));
+}
+function rcaMachineHtml(machine) {
+  const own = rcaSort(RCAS.filter(r => r.machine === machine.name)), fam = machineFamily(machine.name);
+  const near = rcaSort(RCAS.filter(r => r.machine !== machine.name && machineFamily(r.machine) === fam));
+  return `<div class="section-title">ปัญหาที่เคยเกิดและวิธีแก้ (${own.length})</div>
+    ${own.map(r => rcaCardHtml(r)).join('') || '<div class="rca-none">เครื่องนี้ยังไม่มีบันทึกสาเหตุและวิธีแก้</div>'}
+    ${near.length ? `<div class="rca-near">จากเครื่องแบบเดียวกัน (${near.length})</div>${near.map(r => rcaCardHtml(r, true)).join('')}` : ''}
+    ${canEditRca() ? '<button type="button" class="btn btn-secondary" id="addRcaBtn">+ บันทึกสาเหตุและวิธีแก้</button>' : ''}`;
+}
+function rcaLogHtml(l) {
+  const r = RCAS.find(x => x.machine === l.machineName && [x.date].concat(lines(x.repeats)).includes(l.date));
+  if (r) return `<button type="button" class="link-btn" data-rca="${escapeHtml(r.id)}">ดูสาเหตุและวิธีแก้ (${escapeHtml(r.symptom)})</button>`;
+  return canEditRca() && l.typeOfService !== 'Switching' ? `<button type="button" class="link-btn" data-rca-from="${l.row}">บันทึกสาเหตุและวิธีแก้จากงานนี้</button>` : '';
+}
+function bindRcaMachine(root, machine) {
+  bindRcaCards(root);
+  const add = document.getElementById('addRcaBtn');
+  if (add) add.addEventListener('click', () => openRcaForm(null, { machine: machine.name }));
+  root.querySelectorAll('[data-rca-from]').forEach(b => b.addEventListener('click', () => {
+    openRcaForm(null, rcaFromLog(LOGS.find(l => l.row === Number(b.dataset.rcaFrom))));
+  }));
+}
+function rcaTodoHtml(match) {
+  const list = rcaTodos().filter(t => match(t.r.machine));
+  if (!list.length) return '';
+  return `<div class="section-title">งานติดตามจาก RCA (${list.length})</div>${list.map(t => `
+    <button type="button" class="rca-card" data-rca="${escapeHtml(t.r.id)}">
+      <span class="rca-head"><b>${escapeHtml(t.what)}</b>${dueBadge(t.due)}</span>
+      <span class="log-meta">${escapeHtml(t.r.machine)}${t.who ? ' · ' + escapeHtml(t.who) : ''}${t.due ? ' · ' + escapeHtml(t.due) : ''}</span>
+    </button>`).join('')}<div class="section-title">งานซ่อมค้าง</div>`;
+}
+
+/** หมายเหตุที่เขียนเป็นหัวข้อ (อาการ: / สาเหตุ: / การแก้ไข:) เติมลงฟอร์มให้ */
+function rcaFromLog(l) {
+  const map = { 'อาการ': 'detail', 'สิ่งที่ตรวจพบ': 'found', 'ผลกระทบ': 'impact', 'สาเหตุ': 'cause', 'การแก้ไข': 'fix', 'วิธีแก้ไข': 'fix', 'วิธีแก้': 'fix' };
+  const out = { machine: l.machineName, date: l.date };
+  let key = '';
+  String(l.notes || '').split(/\r?\n/).forEach(row => {
+    const m = row.match(/^\s*-?\s*(อาการ|สิ่งที่ตรวจพบ|ผลกระทบ|สาเหตุ|การแก้ไข|วิธีแก้ไข|วิธีแก้)\s*:\s*(.*)$/);
+    if (m) { key = map[m[1]]; row = m[2]; }
+    if (key && row.trim()) out[key] = (out[key] ? out[key] + '\n' : '') + row.trim();
+  });
+  if (!out.detail) out.detail = l.description;
+  const t = (out.detail + ' ' + l.description);
+  const guess = [['รั่ว', 'รั่ว'], ['ซึม', 'รั่ว'], ['สั่น', 'สั่น'], ['เสียง', 'เสียงดัง'], ['ร้อน', 'ร้อนผิดปกติ'], ['อุดตัน', 'อุดตัน'], ['ระดับ', 'ระดับผิดปกติ']].find(g => t.includes(g[0]));
+  if (guess) out.symptom = guess[1];
+  return out;
+}
+
+/* ---------- หน้ารวม ---------- */
+function openRcaList() { pushRoute({ m: null, view: 'rcas' }, `${location.pathname}?view=rcas`); render(); window.scrollTo(0, 0); }
+function openRca(id) { pushRoute({ m: null, view: null, rca: id }, `${location.pathname}?rca=${encodeURIComponent(id)}`); render(); window.scrollTo(0, 0); }
+
+function renderRcaList() {
+  const app = document.getElementById('app');
+  const used = RCA_SYMPTOMS.filter(s => RCAS.some(r => r.symptom === s));
+  app.innerHTML = `
+    <a class="back-link" id="backLink">← กลับหน้ารายการ</a>
+    <h1>ปัญหาและวิธีแก้</h1>
+    <div class="subtitle">ค้นหาจากเครื่อง อาการ สาเหตุ หรือวิธีแก้ที่เคยบันทึกไว้</div>
+    <div class="search-box"><input type="text" id="rcaSearch" aria-label="ค้นหาปัญหา" placeholder="เช่น PU701A, รั่ว, sleeve" value="${escapeHtml(rcaQuery)}"></div>
+    <div class="filter-row">${[''].concat(used).map(s => `<button type="button" class="chip${rcaSymptom === s ? ' active' : ''}" data-sym="${escapeHtml(s)}">${escapeHtml(s || 'ทุกอาการ')}</button>`).join('')}</div>
+    <div id="rcaResults"></div>`;
+  const results = () => {
+    const words = rcaQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = rcaSort(RCAS.filter(r => (!rcaSymptom || r.symptom === rcaSymptom) && words.every(w =>
+      [r.machine, r.symptom, r.detail, r.found, r.cause, r.fix, r.parts, r.id].join(' ').toLowerCase().includes(w))));
+    document.getElementById('rcaResults').innerHTML = list.map(r => rcaCardHtml(r, true)).join('') ||
+      `<div class="empty">${RCAS.length ? 'ไม่พบปัญหาที่ค้นหา ลองใช้คำสั้นลง' : 'ยังไม่มีบันทึก เปิดหน้าเครื่องแล้วกด "บันทึกสาเหตุและวิธีแก้"'}</div>`;
+    bindRcaCards(document.getElementById('rcaResults'));
+  };
+  results();
+  document.getElementById('backLink').addEventListener('click', () => navigate(null));
+  document.getElementById('rcaSearch').addEventListener('input', e => { rcaQuery = e.target.value; results(); });
+  app.querySelectorAll('[data-sym]').forEach(c => c.addEventListener('click', () => { rcaSymptom = c.dataset.sym; renderRcaList(); }));
+}
+
+/* ---------- รายละเอียด ---------- */
+function renderRca(id) {
+  const app = document.getElementById('app'), r = RCAS.find(x => x.id === id);
+  const machine = r && MACHINES.find(m => m.name === r.machine);
+  const back = () => (machine ? navigate(machine.id) : openRcaList());
+  if (!r) {
+    app.innerHTML = '<a class="back-link" id="backLink">← ปัญหาและวิธีแก้</a><div class="empty">ไม่พบบันทึกนี้ อาจถูกลบไปแล้ว</div>';
+    document.getElementById('backLink').addEventListener('click', openRcaList);
+    return;
+  }
+  const edit = canEditRca(), [label, cls] = rcaStatus(r), n = rcaCount(r), acts = parseActions(r.actions);
+  const row = (title, v) => v ? `<div class="rca-f"><h3>${title}</h3><p>${text(v)}</p></div>` : '';
+  const parts = r.parts.split(',').map(x => x.trim()).filter(Boolean);
+  const photos = lines(r.photos), why = lines(r.why);
+  const deep = why.length || r.man || r.equipment || r.material || r.method || r.severity || r.downtime;
+  app.innerHTML = `
+    <a class="back-link" id="backLink">← ${escapeHtml(machine ? machine.name : 'ปัญหาและวิธีแก้')}</a>
+    <h1>${escapeHtml(r.symptom)}</h1>
+    <div class="subtitle">${escapeHtml(r.machine)} · พบ ${escapeHtml(r.date)}</div>
+    <div class="rca-chips">${n > 1 ? `<span class="part-status status-warn">เกิด ${n} ครั้ง</span>` : ''}<span class="part-status ${cls}">${escapeHtml(label)}</span></div>
+    <div class="info-card rca-main">${row('อาการ', r.detail)}${row('สาเหตุ', r.cause)}${row('วิธีแก้', r.fix)}
+      ${parts.length ? `<div class="rca-f"><h3>อะไหล่ที่ใช้</h3>${parts.map(p => {
+        const s = PARTS[p], q = s ? Number(s.stock) : NaN;
+        return `<p>${escapeHtml(s ? s.name : p)} <span class="part-status ${s && q > 0 ? 'status-good' : 'status-overdue'}">${!s ? 'ไม่พบในคลัง' : s.stock === '' ? 'ไม่ทราบยอด' : q > 0 ? 'เหลือ ' + escapeHtml(s.stock + ' ' + s.unit) : q < 0 ? 'ยอดในชีทผิด (' + q + ')' : 'หมด'}</span></p>`;
+      }).join('')}</div>` : ''}</div>
+    ${photos.length ? `<div class="rca-photos">${photos.map(p => `<figure><button type="button" data-photo="${escapeHtml(p)}" aria-label="ขยายรูป"><span>กำลังโหลดรูป...</span></button><figcaption>${RCA_PHOTOS[(p.match(/_(before|damage|after)_/) || [])[1]] || 'รูป'}</figcaption></figure>`).join('')}</div>` : ''}
+    ${r.found || r.impact ? `<div class="info-card">${row('สิ่งที่ตรวจพบ', r.found)}${row('ผลกระทบ', r.impact)}</div>` : ''}
+    ${acts.length ? `<div class="section-title">งานป้องกันไม่ให้เกิดซ้ำ</div>${acts.map((a, i) => `
+      <div class="pending-row"><span><span class="part-name">${escapeHtml(a.task)}</span><span class="log-meta rca-block">${[a.who, a.due].filter(Boolean).map(escapeHtml).join(' · ')}</span></span>
+      ${a.done ? '<span class="part-status status-good">เสร็จ</span>' : edit ? `<button type="button" class="btn" data-done="${i}">ทำเสร็จแล้ว</button>` : dueBadge(a.due)}</div>`).join('')}` : ''}
+    ${edit ? `<div class="section-title">ผลหลังซ่อม</div><div class="rca-quick">
+      <button type="button" class="btn btn-secondary" data-result="หายขาด">หายขาด</button>
+      <button type="button" class="btn btn-secondary" id="repeatBtn">เกิดซ้ำวันนี้</button></div>` : ''}
+    ${deep ? `<details class="info-card rca-deep"><summary>วิเคราะห์ละเอียด</summary>
+      ${why.length ? `<div class="rca-f"><h3>ถามทำไม</h3><ol>${why.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ol></div>` : ''}
+      ${row('คน', r.man)}${row('เครื่อง', r.equipment)}${row('วัสดุ', r.material)}${row('วิธีการ', r.method)}${row('ความรุนแรง', r.severity)}${row('หยุดเครื่อง (ชั่วโมง)', r.downtime)}</details>` : ''}
+    <div class="log-meta rca-foot">${escapeHtml(r.id)} · บันทึกโดย ${escapeHtml(r.by || '-')}${n > 1 ? '<br>เกิดซ้ำ ' + escapeHtml(lines(r.repeats).join(', ')) : ''}${r.editedBy && r.editedAt.slice(0, 19) !== r.at ? `<br>แก้ไขล่าสุดโดย ${escapeHtml(r.editedBy)} ${escapeHtml(r.editedAt.slice(0, 16))}` : ''}</div>
+    ${edit ? '<button type="button" class="btn" id="editRcaBtn">แก้ไข</button>' : ''}`;
+
+  document.getElementById('backLink').addEventListener('click', back);
+  app.querySelectorAll('[data-photo]').forEach(b => showPhoto(b));
+  if (!edit) return;
+  document.getElementById('editRcaBtn').addEventListener('click', () => openRcaForm(r));
+  app.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
+    acts[b.dataset.done].done = true;
+    quickRca(b, r, { actions: packActions(acts) }, 'บันทึกว่างานป้องกันเสร็จแล้ว');
+  }));
+  app.querySelector('[data-result]').addEventListener('click', e => quickRca(e.target, r, { result: 'หายขาด' }, 'บันทึกว่าหายขาดแล้ว'));
+  document.getElementById('repeatBtn').addEventListener('click', e => {
+    if ([r.date].concat(lines(r.repeats)).includes(todayText())) return showToast('บันทึกของวันนี้ไว้แล้ว', true);
+    quickRca(e.target, r, { repeats: lines(r.repeats).concat(todayText()).join('\n'), result: 'กลับมาเป็นอีก' }, 'บันทึกการเกิดซ้ำแล้ว');
+  });
+}
+
+async function showPhoto(button) {
+  const name = button.dataset.photo;
+  try {
+    if (!PHOTO_CACHE[name]) {
+      const res = await callApi({ requestType: 'rcaPhoto', name });
+      if (res.auth === false) return endSession('กรุณาเข้าสู่ระบบใหม่');
+      if (!res.success) throw new Error(apiError(res));
+      PHOTO_CACHE[name] = res.image;
+    }
+    const img = new Image();
+    img.alt = '';
+    img.src = PHOTO_CACHE[name];
+    button.replaceChildren(img);
+    button.onclick = () => {
+      const big = document.getElementById('photoView');
+      big.querySelector('img').src = PHOTO_CACHE[name];
+      big.classList.add('open');
+      big.querySelector('button').focus();
+    };
+  } catch (err) {
+    button.innerHTML = '<span>โหลดรูปไม่ได้ แตะเพื่อลองใหม่</span>';
+    button.onclick = () => { button.innerHTML = '<span>กำลังโหลดรูป...</span>'; showPhoto(button); };
+  }
+}
+document.getElementById('photoView').addEventListener('click', e => e.currentTarget.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('photoView').classList.remove('open'); });
+
+/* ---------- ส่งข้อมูล ---------- */
+/** คืน { ok, rca } หรือ { ok:false, message }  หมดเวลาล็อกอิน = เปิดหน้าล็อกอินทับ ฟอร์มยังอยู่ */
+async function sendRca(payload) {
+  try {
+    const r = await callApi(payload);
+    if (r.success) return { ok: true, rca: r.rca };
+    if (r.auth === false) { endSession('หมดเวลาเข้าสู่ระบบ ข้อมูลที่พิมพ์ยังอยู่ เข้าสู่ระบบแล้วกดบันทึกอีกครั้ง', true); return { ok: false }; }
+    return { ok: false, message: 'บันทึกไม่สำเร็จ: ' + apiError(r) };
+  } catch (err) {
+    return { ok: false, message: 'ไม่ได้รับคำยืนยัน เช็กรายการของเครื่องนี้ก่อนกดซ้ำ เพราะข้อมูลอาจลงไปแล้ว' };
+  }
+}
+async function reloadAfterSave() {
+  try { await loadData(); render(); } catch (err) { if (!err.auth) showToast('บันทึกแล้ว แต่โหลดข้อมูลล่าสุดไม่ได้ ลองเปิดหน้าใหม่', true); }
+}
+async function quickRca(button, r, patch, done) {
+  const buttons = document.querySelectorAll('#app .btn'), label = button.textContent;
+  buttons.forEach(b => { b.disabled = true; });
+  button.textContent = 'กำลังบันทึก...';
+  const res = await sendRca({ requestType: 'saveRca', rca: Object.assign({ id: r.id, editedAt: r.editedAt }, patch) });
+  buttons.forEach(b => { b.disabled = false; });
+  button.textContent = label;
+  if (res.ok) { showToast(done); await reloadAfterSave(); } else if (res.message) showToast(res.message, true);
+}
+
+/* ---------- ฟอร์ม ---------- */
+let rfRecord = null, rfPhotos = {}, rfParts = [], rfStart = '';
+const RF_TEXT = ['date', 'symptom', 'detail', 'found', 'impact', 'cause', 'fix', 'recheck', 'result', 'man', 'equipment', 'material', 'method', 'severity', 'downtime'];
+const rf = k => document.getElementById('rf_' + k);
+
+function rfActionRow(a) {
+  const d = document.createElement('div');
+  d.className = 'part-row rf-action';
+  d.innerHTML = `<input type="text" data-k="task" aria-label="งานป้องกัน" placeholder="จะทำอะไร เช่น ตรวจผิว Sleeve ทุกครั้งที่เปลี่ยนซีล">
+    <div class="rf-two"><input type="text" data-k="who" aria-label="ผู้รับผิดชอบ" placeholder="ผู้รับผิดชอบ"><input type="text" data-k="due" aria-label="กำหนดเสร็จ" placeholder="กำหนด 31/1/2027"></div>
+    <button type="button" class="link-btn">เอาออก</button>`;
+  d.dataset.done = a.done ? '1' : '';
+  ['task', 'who', 'due'].forEach(k => { d.querySelector(`[data-k=${k}]`).value = a[k] || ''; });
+  d.querySelector('button').addEventListener('click', () => d.remove());
+  document.getElementById('rfActions').appendChild(d);
+}
+function rfDrawParts() {
+  const machine = document.getElementById('rfMachine').textContent, own = BOM.filter(b => b.machineName === machine).map(b => b.partId);
+  const all = own.concat(rfParts.filter(p => !own.includes(p)));
+  const box = document.getElementById('rfParts');
+  box.replaceChildren(...all.map(p => {
+    const l = document.createElement('label'), c = document.createElement('input');
+    c.type = 'checkbox'; c.value = p; c.checked = rfParts.includes(p);
+    c.addEventListener('change', () => { rfParts = c.checked ? rfParts.concat(p) : rfParts.filter(x => x !== p); });
+    l.append(c, ` ${PARTS[p] ? PARTS[p].name : p}`);
+    return l;
+  }));
+}
+function rfDrawPhotos() {
+  const saved = rfRecord ? lines(rfRecord.photos) : [];
+  document.getElementById('rfPhotos').replaceChildren(...Object.keys(RCA_PHOTOS).map(kind => {
+    const box = document.createElement('div'), label = document.createElement('label'), input = document.createElement('input');
+    const old = saved.find(p => p.includes(`_${kind}_`)), now = rfPhotos[kind];
+    box.className = 'rf-photo';
+    input.type = 'file'; input.accept = 'image/*'; input.setAttribute('aria-label', 'เลือกรูป' + RCA_PHOTOS[kind]);
+    label.append(input);
+    const src = now ? now.image : old && !(now === null) && PHOTO_CACHE[old];
+    if (src) { const i = new Image(); i.src = src; i.alt = ''; label.append(i); }
+    else label.append(old && now !== null ? 'มีรูปแล้ว แตะเพื่อเปลี่ยน' : 'ถ่ายหรือเลือกรูป');
+    input.addEventListener('change', async () => {
+      if (!input.files[0]) return;
+      try { rfPhotos[kind] = { image: await shrinkPhoto(input.files[0]) }; rfError(''); } catch (e) { rfError('เปิดรูปนี้ไม่ได้ เลือกไฟล์ JPG หรือ PNG'); }
+      rfDrawPhotos();
+    });
+    const cap = document.createElement('div');
+    cap.className = 'rf-cap';
+    cap.append(RCA_PHOTOS[kind]);
+    if (now || (old && now !== null)) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'link-btn'; x.textContent = 'เอาออก';
+      x.addEventListener('click', () => { if (now) delete rfPhotos[kind]; else rfPhotos[kind] = null; rfDrawPhotos(); });
+      cap.append(x);
+    }
+    box.append(label, cap);
+    return box;
+  }));
+}
+function shrinkPhoto(file) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('image')); };
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.src = url;
+  });
+}
+function rfError(msg) { document.getElementById('rfErr').textContent = msg; }
+function rfCollect() {
+  const o = {};
+  RF_TEXT.forEach(k => { o[k] = rf(k).value.trim(); });
+  o.parts = rfParts.join(', ');
+  o.why = [...document.querySelectorAll('#rfWhy input')].map(i => i.value.trim()).filter(Boolean).join('\n');
+  o.actions = packActions([...document.querySelectorAll('.rf-action')].map(d => Object.assign({ done: d.dataset.done === '1' },
+    Object.fromEntries(['task', 'who', 'due'].map(k => [k, d.querySelector(`[data-k=${k}]`).value])))));
+  return o;
+}
+function rfState() { return JSON.stringify([rfCollect(), rfPhotos]); }
+
+function openRcaForm(record, start) {
+  const v = record || Object.assign({ date: todayText() }, start);
+  if (!record && !v.recheck) {
+    const d = new Date(startOfToday()); d.setDate(d.getDate() + 30);
+    v.recheck = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  }
+  rfRecord = record; rfPhotos = {};
+  rfParts = String(v.parts || '').split(',').map(x => x.trim()).filter(Boolean);
+  document.getElementById('rfTitle').textContent = record ? 'แก้ไขสาเหตุและวิธีแก้' : 'บันทึกสาเหตุและวิธีแก้';
+  document.getElementById('rfMachine').textContent = v.machine;
+  if (v.symptom && !RCA_SYMPTOMS.includes(v.symptom)) rf('symptom').add(new Option(v.symptom));
+  RF_TEXT.forEach(k => { rf(k).value = v[k] || ''; });
+  const why = lines(v.why);
+  document.querySelectorAll('#rfWhy input').forEach((i, n) => { i.value = why[n] || ''; });
+  document.getElementById('rfActions').replaceChildren();
+  parseActions(v.actions).forEach(rfActionRow);
+  document.getElementById('rfPartList').replaceChildren(...Object.keys(PARTS).map(p => new Option('', `${p} ${PARTS[p].name}`)));
+  document.getElementById('rfPartAdd').value = '';
+  document.getElementById('rfResultField').style.display = record ? '' : 'none';
+  document.getElementById('rfDeep').open = !!(record && (why.length || ['man', 'equipment', 'material', 'method', 'severity', 'downtime'].some(k => v[k])));
+  rfError(''); rfDrawParts(); rfDrawPhotos();
+  rfStart = rfState();
+  document.getElementById('rcaOverlay').classList.add('open');
+  document.querySelector('#rcaOverlay .modal').scrollTop = 0;
+}
+function closeRcaForm() { document.getElementById('rcaOverlay').classList.remove('open'); rfRecord = null; rfPhotos = {}; }
+
+RCA_SYMPTOMS.forEach(s => rf('symptom').add(new Option(s)));
+document.getElementById('rfAddAction').addEventListener('click', () => {
+  rfActionRow({});
+  document.querySelector('.rf-action:last-child input').focus();
+});
+document.getElementById('rfPartAdd').addEventListener('change', e => {
+  const id = e.target.value.trim().split(/\s/)[0].toUpperCase();
+  if (!id) return;
+  if (!PARTS[id]) return rfError('ไม่พบอะไหล่รหัส ' + id + ' ในคลัง');
+  if (!rfParts.includes(id)) rfParts.push(id);
+  e.target.value = '';
+  rfError(''); rfDrawParts();
+});
+document.getElementById('rfCancel').addEventListener('click', () => {
+  if (rfState() === rfStart || confirm('ยังไม่ได้บันทึก ทิ้งข้อมูลที่กรอกไว้?')) closeRcaForm();
+});
+document.getElementById('rcaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const o = rfCollect(), stop = (msg, el) => { rfError(msg); el.focus(); };
+  if (!parseDate(o.date)) return stop('ใส่วันที่พบแบบ 22/12/2026', rf('date'));
+  if (!o.symptom) return stop('เลือกอาการ', rf('symptom'));
+  if (!o.cause) return stop('ใส่สาเหตุ', rf('cause'));
+  if (!o.fix) return stop('ใส่วิธีแก้', rf('fix'));
+  if (o.recheck && !parseDate(o.recheck)) return stop('ใส่วันตรวจซ้ำแบบ 22/1/2027 หรือเว้นว่าง', rf('recheck'));
+  for (const d of document.querySelectorAll('.rf-action')) {
+    const get = k => d.querySelector(`[data-k=${k}]`);
+    if (!get('task').value.trim() && (get('who').value.trim() || get('due').value.trim())) return stop('ใส่งานป้องกันที่จะทำ', get('task'));
+    if (get('due').value.trim() && !parseDate(get('due').value)) return stop('ใส่กำหนดเสร็จแบบ 31/1/2027', get('due'));
+  }
+  rfError('');
+  const button = document.getElementById('rfSubmit'), old = rfRecord, machine = document.getElementById('rfMachine').textContent;
+  const patch = old ? { id: old.id, editedAt: old.editedAt } : { machine };
+  Object.keys(o).forEach(k => { if (!old || o[k] !== old[k].replace(/\r/g, '').trim()) patch[k] = o[k]; }); // ส่งเฉพาะช่องที่แก้
+  if (old) patch.removePhotos = lines(old.photos).filter(p => Object.keys(rfPhotos).some(k => rfPhotos[k] === null && p.includes(`_${k}_`)));
+  button.disabled = true;
+  button.textContent = 'กำลังบันทึก...';
+  try {
+    const res = await sendRca({ requestType: 'saveRca', rca: patch });
+    if (!res.ok) { if (res.message) rfError(res.message); return; }
+    rfRecord = res.rca; // กดซ้ำหลังจากนี้ = แก้รายการเดิม ไม่สร้างซ้ำ
+    const kinds = Object.keys(rfPhotos).filter(k => rfPhotos[k]), failed = [];
+    for (let i = 0; i < kinds.length; i++) {
+      button.textContent = `กำลังส่งรูป ${i + 1}/${kinds.length}...`;
+      const p = await sendRca({ requestType: 'rcaUpload', id: res.rca.id, kind: kinds[i], image: rfPhotos[kinds[i]].image });
+      if (!p.ok) { failed.push(RCA_PHOTOS[kinds[i]]); if (!SESSION) break; }
+    }
+    closeRcaForm();
+    if (failed.length) showToast(`บันทึกข้อความแล้ว แต่ส่งรูป${failed.join(', ')}ไม่สำเร็จ กด "แก้ไข" แล้วแนบใหม่`, true);
+    else showToast('บันทึกสาเหตุและวิธีแก้แล้ว');
+    if (!SESSION) return;
+    await loadData();
+    openRca(res.rca.id);
+  } catch (err) {
+    if (!err.auth) showToast('บันทึกแล้ว แต่โหลดข้อมูลล่าสุดไม่ได้ ลองเปิดหน้าใหม่', true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'บันทึก';
+  }
+});
+</script>
+<script>
+// ============================================================
 // login.js — เข้าสู่ระบบด้วยเลขพนักงาน + PIN (Apps Script เป็นผู้ตรวจ เครื่องนี้เก็บแค่บัตรผ่าน 30 วัน)
 // ============================================================
 
@@ -1682,7 +2220,7 @@ function endSession(message, keepForm) {
   try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ไม่มีที่เก็บ */ }
   setUser(null);
   if (!keepForm) {
-    MACHINES = []; LOGS = []; BOM = []; PART_STATUS = {}; MACHINE_STATUS = {};
+    MACHINES = []; LOGS = []; BOM = []; PART_STATUS = {}; MACHINE_STATUS = {}; RCAS = []; PARTS = {}; PHOTO_CACHE = {};
     document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
     $id('app').innerHTML = '';
   }
@@ -1769,7 +2307,9 @@ function render() {
   const view = route ? route.view : null;
   const wrap = document.querySelector('.wrap');
   if (wrap) wrap.style.maxWidth = (!id && view === 'plant') ? '1100px' : '';
-  if (id) renderMachine(id);
+  if (route.rca) renderRca(route.rca);
+  else if (id) renderMachine(id);
+  else if (view === 'rcas') renderRcaList();
   else if (view === 'plant') renderPlant();
   else if (view === 'pending') renderPending();
   else renderDirectory();
