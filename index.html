@@ -182,6 +182,11 @@ input[type="text"]:focus, textarea:focus, select:focus {
 .status-overdue { background: #3a1c1c; color: #ff9d9d; }
 .status-unknown { background: #2a2f3a; color: #9aa3b2; }
 .status-pending { background: #1c2e4a; color: #9cc2ff; }
+.log-entry.job-open { border-left-color: #f0c674; }
+.job-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+.job-row .btn { width: auto; padding: 8px 14px; font-size: 13px; }
+.job-machine { font-weight: 600; font-size: 15px; cursor: pointer; color: var(--text); }
+.job-machine:hover { text-decoration: underline; }
 .pending-row {
   background: var(--card);
   border: 1px solid var(--border);
@@ -467,6 +472,31 @@ input[type="text"]:focus, textarea:focus, select:focus {
   </div>
 </div>
 
+<div class="modal-overlay" id="cjOverlay">
+  <div class="modal">
+    <h2>ปิดงานค้าง</h2>
+    <div class="subtitle" id="cjTarget" style="margin-bottom:14px;white-space:pre-line"></div>
+    <form id="cjForm">
+      <div class="field">
+        <label>วันที่ปิดงาน</label>
+        <input type="text" id="cj_date" placeholder="เช่น 29/9/2026" required>
+      </div>
+      <div class="field">
+        <label>ผู้ปิดงาน</label>
+        <input type="text" id="cj_by" placeholder="ชื่อผู้ปิดงาน" required>
+      </div>
+      <div class="field">
+        <label>แก้ไขอย่างไร</label>
+        <textarea id="cj_note" rows="3" placeholder="เช่น เปลี่ยน Mechseal แล้ว ไม่รั่ว" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cjCancelBtn">ยกเลิก</button>
+        <button type="submit" class="btn" id="cjSubmitBtn">ปิดงาน</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ลำดับสำคัญ: ไฟล์ด้านล่างโหลดตามลำดับนี้ (แต่ละไฟล์ใช้ฟังก์ชัน/ตัวแปรจากไฟล์ก่อนหน้า) -->
 <script>
 // ============================================================
@@ -613,7 +643,9 @@ function parseDate(s) {
 
 // ส่งข้อมูลไป Apps Script แล้วอ่านคำตอบจริง
 // saved = บันทึกครบ | partial = Log ลงแล้วแต่ส่วนอื่นพลาด | failed = ไม่ได้บันทึก | unknown = ไม่รู้ผล (เช่น เน็ตหลุด)
+let lastScriptError = '';
 async function postToScript(payload) {
+  lastScriptError = '';
   try {
     const res = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
@@ -623,6 +655,7 @@ async function postToScript(payload) {
     const r = JSON.parse(await res.text());
     if (r.success === true) return 'saved';
     console.error('Apps Script error:', r.error);
+    lastScriptError = String(r.error || '').replace(/^Error:\s*/, '');
     if (r.logSaved === true) return 'partial';
     if (r.logSaved === false) return 'failed';
   } catch (err) {
@@ -650,7 +683,7 @@ async function saveForm(payload, submitBtn, closeForm, successMsg) {
     else showToast(successMsg);
     try {
       await loadData();
-      renderMachine(currentMachineId);
+      render();
     } catch (err) {
       showToast('บันทึกแล้ว แต่โหลดข้อมูลล่าสุดไม่ได้ ลองเปิดหน้าใหม่', true);
     }
@@ -726,6 +759,8 @@ async function loadData() {
         cost: (r[5] || '').trim(),
         performedBy: (r[6] || '').trim(),
         notes: (r[8] || '').trim(),
+        jobStatus: (r[7] || '').trim(), // 1 = เสร็จสิ้น, 0 = ค้าง
+        row: logRows.indexOf(r) + 2, // แถวในชีท (ใช้เป็นตัวช่วย Apps Script ตรวจซ้ำเอง)
       };
     });
 
@@ -854,6 +889,7 @@ function renderDirectory(filterText) {
     <h1>Maintenance &amp; Repair Log</h1>
     <div class="subtitle">บันทึกซ่อมบำรุงเครื่องจักร (SD Guthrie)</div>
     <div class="banner live">🔴 ข้อมูลอัปเดตแบบเรียลไทม์</div>
+    <button type="button" class="btn btn-secondary" id="pendingBtn" style="margin-bottom:10px">📋 งานค้าง (${openJobs().length})</button>
     <button type="button" class="btn btn-secondary" id="plantBtn" style="margin-bottom:14px">🗺️ ผังกระบวนการ Refinery (แยกตามไลน์ L350 / L800)</button>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ค้นหาเครื่องจักร / Equipment ID / Location..." value="${escapeHtml(filterText || '')}">
@@ -871,6 +907,7 @@ function renderDirectory(filterText) {
   `;
 
   document.getElementById('plantBtn').addEventListener('click', openPlantView);
+  document.getElementById('pendingBtn').addEventListener('click', openPendingView);
   app.querySelectorAll('.chip[data-line]').forEach(chip => {
     chip.addEventListener('click', () => {
       lineFilter = chip.dataset.line;
@@ -992,11 +1029,12 @@ function renderMachine(id) {
     <div class="section-title">ประวัติซ่อมบำรุง (${logs.length} รายการ)</div>
     <div id="logList">
       ${logs.length === 0 ? `<div class="empty">ยังไม่มีประวัติซ่อมบำรุง</div>` : logs.map(l => `
-        <div class="log-entry">
+        <div class="log-entry${l.jobStatus === '0' ? ' job-open' : ''}">
           <span class="log-type">${escapeHtml(l.typeOfService || '-')}</span>
           <span class="log-date">${escapeHtml(l.date || '-')}</span>
           <div class="log-desc">${escapeHtml(l.description || '-')}</div>
           <div class="log-meta">${escapeHtml(l.serviceProvider || '-')} · ${escapeHtml(l.performedBy || '-')}${l.notes ? ' · ' + escapeHtml(l.notes) : ''}</div>
+          ${l.jobStatus === '0' ? jobRowHtml(l) : ''}
         </div>
       `).join('')}
     </div>
@@ -1005,6 +1043,7 @@ function renderMachine(id) {
   document.getElementById('backLink').addEventListener('click', () => navigate(null));
   document.getElementById('addLogBtn').addEventListener('click', () => openModal(machine));
   document.getElementById('changeStatusBtn').addEventListener('click', () => openMsModal(machine));
+  bindCloseJobButtons(app, logs);
   document.querySelectorAll('.put-in-service-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const row = e.target.closest('.pending-row');
@@ -1448,6 +1487,156 @@ function openPlantView() {
 </script>
 <script>
 // ============================================================
+// pending.js — หน้า "งานค้าง" (All_Data คอลัมน์ H = 0) และฟอร์มปิดงาน (ส่ง closeJob)
+// ============================================================
+
+let pendingLine = 'all'; // 'all' | 'L350' | 'L800' | 'other'
+let cjTarget = null; // log ที่กำลังปิด
+
+function todayText() {
+  const d = new Date();
+  return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+}
+
+// จำนวนวันที่ค้าง นับจากวันที่ใน Log ถึงวันนี้ (null = อ่านวันที่ไม่ได้)
+function daysOpen(log) {
+  const t = parseDate(log.date);
+  if (!t) return null;
+  const now = new Date();
+  return Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() - t) / 86400000));
+}
+
+function openJobs() {
+  return LOGS.filter(l => l.jobStatus === '0');
+}
+
+function jobAgeHtml(days) {
+  if (days === null) return '<span class="part-status status-unknown">ไม่ทราบวันที่</span>';
+  const cls = days > 30 ? 'status-overdue' : days > 7 ? 'status-warn' : 'status-pending';
+  return `<span class="part-status ${cls}">ค้าง ${days} วัน</span>`;
+}
+
+function jobRowHtml(l) {
+  return `<div class="job-row">${jobAgeHtml(daysOpen(l))}<button type="button" class="btn close-job-btn" data-key="${escapeHtml(jobKey(l))}">ปิดงาน</button></div>`;
+}
+
+function jobKey(l) {
+  return l.row + '|' + l.machineName;
+}
+
+function bindCloseJobButtons(root, logs) {
+  root.querySelectorAll('.close-job-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const log = logs.find(l => jobKey(l) === btn.dataset.key);
+      if (log) openCjModal(log);
+    });
+  });
+}
+
+function renderPending() {
+  const app = document.getElementById('app');
+  const lineOf = l => { const pl = parseMachineName(l.machineName).plant; return (pl === 'L350' || pl === 'L800') ? pl : 'other'; };
+  const all = openJobs();
+  const counts = { all: all.length, L350: 0, L800: 0, other: 0 };
+  all.forEach(l => { counts[lineOf(l)]++; });
+  // เก่าสุดขึ้นก่อน งานที่อ่านวันที่ไม่ได้อยู่ท้ายสุด
+  const jobs = all
+    .filter(l => pendingLine === 'all' || lineOf(l) === pendingLine)
+    .sort((a, b) => (daysOpen(b) ?? -1) - (daysOpen(a) ?? -1));
+  const over30 = all.filter(l => (daysOpen(l) ?? 0) > 30).length;
+
+  app.innerHTML = `
+    <a class="back-link" id="backLink">← กลับหน้ารายการ</a>
+    <h1>งานค้าง</h1>
+    <div class="subtitle">งานที่ยังไม่เสร็จ ${all.length} งาน${over30 ? ` · ค้างเกิน 30 วัน ${over30} งาน` : ''}</div>
+    <div class="filter-row">
+      ${[['all','ทุกไลน์'],['L350','L350'],['L800','L800'],['other','อื่นๆ']].map(([k, label]) => `
+        <button type="button" class="chip${pendingLine === k ? ' active' : ''}" data-line="${k}">${label} (${counts[k]})</button>`).join('')}
+    </div>
+    <div id="pendingList">
+      ${jobs.length === 0 ? '<div class="empty">ไม่มีงานค้าง</div>' : jobs.map(l => `
+        <div class="log-entry job-open">
+          <span class="log-type">${escapeHtml(l.typeOfService || '-')}</span>
+          <span class="log-date">${escapeHtml(l.date || '-')}</span>
+          <div class="job-machine" data-id="${escapeHtml(l.machineId)}">${escapeHtml(l.machineName)}</div>
+          <div class="log-desc">${escapeHtml(l.description || '-')}</div>
+          <div class="log-meta">${escapeHtml(l.serviceProvider || '-')} · ${escapeHtml(l.performedBy || '-')}${l.notes ? ' · ' + escapeHtml(l.notes) : ''}</div>
+          ${jobRowHtml(l)}
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('backLink').addEventListener('click', () => navigate(null));
+  app.querySelectorAll('.chip[data-line]').forEach(chip => chip.addEventListener('click', () => {
+    pendingLine = chip.dataset.line;
+    renderPending();
+  }));
+  app.querySelectorAll('.job-machine').forEach(el => el.addEventListener('click', () => navigate(el.dataset.id)));
+  bindCloseJobButtons(app, jobs);
+}
+
+function openPendingView() {
+  pushRoute({ m: null, view: 'pending' }, `${location.pathname}?view=pending`);
+  render();
+  window.scrollTo(0, 0);
+}
+
+function openCjModal(log) {
+  cjTarget = log;
+  document.getElementById('cjForm').reset();
+  document.getElementById('cjTarget').textContent = `${log.machineName} · ${log.date}\n${log.description}`;
+  document.getElementById('cj_date').value = todayText();
+  document.getElementById('cjOverlay').classList.add('open');
+}
+
+function closeCjModal() {
+  document.getElementById('cjOverlay').classList.remove('open');
+  cjTarget = null;
+}
+
+document.getElementById('cjCancelBtn').addEventListener('click', closeCjModal);
+document.getElementById('cjOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'cjOverlay') closeCjModal();
+});
+
+document.getElementById('cjForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!cjTarget) return;
+  const log = cjTarget;
+  const payload = {
+    requestType: 'closeJob',
+    row: log.row,
+    machineName: log.machineName,
+    date: log.date,
+    description: log.description,
+    closeDate: document.getElementById('cj_date').value.trim(),
+    closedBy: document.getElementById('cj_by').value.trim(),
+    closeNote: document.getElementById('cj_note').value.trim(),
+  };
+  const submitBtn = document.getElementById('cjSubmitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'กำลังปิดงาน...';
+  try {
+    const result = await postToScript(payload);
+    if (result === 'saved') {
+      closeCjModal();
+      showToast(`ปิดงาน ${log.machineName} แล้ว`);
+      try { await loadData(); render(); } catch (err) { showToast('ปิดงานแล้ว แต่โหลดข้อมูลล่าสุดไม่ได้ ลองเปิดหน้าใหม่', true); }
+    } else if (result === 'unknown') {
+      showToast('ไม่ได้รับคำยืนยัน เปิดหน้านี้ใหม่เพื่อดูว่างานถูกปิดแล้วหรือยัง ก่อนกดซ้ำ', true);
+    } else {
+      showToast('ปิดงานไม่สำเร็จ: ' + (lastScriptError || 'ลองใหม่อีกครั้ง'), true);
+    }
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'ปิดงาน';
+  }
+});
+</script>
+<script>
+// ============================================================
 // app.js — จุดเริ่มต้นของแอป: render() เลือกหน้า และ init()
 // ============================================================
 
@@ -1458,6 +1647,7 @@ function render() {
   if (wrap) wrap.style.maxWidth = (!id && view === 'plant') ? '1100px' : '';
   if (id) renderMachine(id);
   else if (view === 'plant') renderPlant();
+  else if (view === 'pending') renderPending();
   else renderDirectory();
 }
 
